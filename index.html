@@ -1,0 +1,3497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEUROVA — Премиальная EdTech-платформа</title>
+
+    <meta name="description"
+          content="NEUROVA — подбор лучших репетиторов и высокотехнологичные курсы для тех, кто хочет расти быстрее.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #090A0F;
+            --surface: rgba(18, 20, 29, 0.75);
+            --indigo: #6366F1;
+            --purple: #A855F7;
+            --cyan: #06B6D4;
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --muted-dark: #64748B;
+            --border: rgba(255,255,255,.08);
+            --border-hover: rgba(255,255,255,.16);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --container: 1240px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 10% 5%, rgba(99,102,241,.13), transparent 28%),
+                radial-gradient(circle at 90% 12%, rgba(168,85,247,.11), transparent 25%),
+                var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        ::selection {
+            background: rgba(99,102,241,.35);
+            color: white;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(var(--container), calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                100deg,
+                #fff,
+                #A5B4FC 38%,
+                #C084FC 68%,
+                #67E8F9
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section {
+            position: relative;
+            padding: 120px 0;
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 55px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 13px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.035);
+            border-radius: 100px;
+            color: #C4B5FD;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8B5CF6;
+            box-shadow: 0 0 14px #8B5CF6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Syne', sans-serif;
+            line-height: 1.08;
+            letter-spacing: -.035em;
+        }
+
+        h2 {
+            font-size: clamp(36px, 5vw, 62px);
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 620px;
+        }
+
+        /* BACKGROUND */
+
+        .ambient {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: .55;
+            border-radius: 50%;
+        }
+
+        .ambient-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(99,102,241,.13);
+            top: 20%;
+            left: -150px;
+        }
+
+        .ambient-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(6,182,212,.08);
+            right: -180px;
+            top: 55%;
+        }
+
+        /* HEADER */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: .3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(9,10,15,.78);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .logo-mark {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            box-shadow: 0 0 25px rgba(99,102,241,.35);
+            overflow: hidden;
+        }
+
+        .logo-mark::before,
+        .logo-mark::after {
+            content: "";
+            position: absolute;
+            background: rgba(255,255,255,.9);
+            transform: rotate(45deg);
+        }
+
+        .logo-mark::before {
+            width: 13px;
+            height: 4px;
+        }
+
+        .logo-mark::after {
+            width: 4px;
+            height: 13px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            margin-left: 70px;
+        }
+
+        .nav-links a {
+            color: #A8B2C3;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 0 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 800;
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease,
+                background .25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            color: #CBD5E1;
+            background: transparent;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,.05);
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            box-shadow:
+                0 10px 30px rgba(99,102,241,.22),
+                inset 0 1px rgba(255,255,255,.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow:
+                0 14px 38px rgba(99,102,241,.35),
+                inset 0 1px rgba(255,255,255,.2);
+        }
+
+        .mobile-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.04);
+            color: white;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 18px;
+            height: 2px;
+            background: white;
+            border-radius: 10px;
+            transition: .3s ease;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            min-height: 900px;
+            display: flex;
+            align-items: center;
+            padding: 150px 0 100px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 70px 70px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(99,102,241,.18),
+                    rgba(168,85,247,.08) 35%,
+                    transparent 68%
+                );
+            filter: blur(15px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            border: 1px solid rgba(129,140,248,.2);
+            border-radius: 100px;
+            background: rgba(99,102,241,.07);
+            color: #C7D2FE;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22D3EE;
+            box-shadow: 0 0 12px #22D3EE;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%,100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .5;
+                transform: scale(.7);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7.5vw, 92px);
+            max-width: 980px;
+            margin: 0 auto 27px;
+        }
+
+        .hero-description {
+            max-width: 670px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: clamp(15px, 2vw, 18px);
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .hero-actions .btn {
+            min-height: 52px;
+            padding: 0 25px;
+        }
+
+        .hero-visual {
+            position: relative;
+            max-width: 1100px;
+            margin: 80px auto 0;
+        }
+
+        .dashboard {
+            position: relative;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 26px;
+            background:
+                linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015)),
+                rgba(12,14,21,.86);
+            box-shadow:
+                0 50px 120px rgba(0,0,0,.55),
+                0 0 80px rgba(99,102,241,.10);
+            backdrop-filter: blur(20px);
+            padding: 13px;
+            transform: perspective(1400px) rotateX(4deg);
+        }
+
+        .dashboard-top {
+            height: 32px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 10px;
+        }
+
+        .window-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.16);
+        }
+
+        .dashboard-body {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            gap: 12px;
+        }
+
+        .dashboard-sidebar,
+        .dashboard-main {
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.025);
+            border-radius: 17px;
+        }
+
+        .dashboard-sidebar {
+            padding: 18px;
+        }
+
+        .side-logo {
+            width: 95px;
+            height: 10px;
+            border-radius: 5px;
+            background: rgba(255,255,255,.12);
+            margin-bottom: 30px;
+        }
+
+        .side-item {
+            height: 34px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .side-item.active {
+            background: linear-gradient(
+                90deg,
+                rgba(99,102,241,.3),
+                rgba(99,102,241,.08)
+            );
+            border: 1px solid rgba(99,102,241,.18);
+        }
+
+        .dashboard-main {
+            padding: 22px;
+        }
+
+        .dash-title {
+            width: 180px;
+            height: 16px;
+            border-radius: 5px;
+            background: rgba(255,255,255,.14);
+            margin-bottom: 8px;
+        }
+
+        .dash-subtitle {
+            width: 280px;
+            height: 9px;
+            border-radius: 5px;
+            background: rgba(255,255,255,.06);
+            margin-bottom: 22px;
+        }
+
+        .dash-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .dash-card {
+            height: 95px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: rgba(255,255,255,.025);
+            padding: 14px;
+        }
+
+        .dash-card-line {
+            width: 55px;
+            height: 7px;
+            border-radius: 4px;
+            background: rgba(255,255,255,.07);
+            margin-bottom: 13px;
+        }
+
+        .dash-card-number {
+            width: 85px;
+            height: 18px;
+            border-radius: 4px;
+            background: rgba(255,255,255,.13);
+        }
+
+        .dash-chart {
+            position: relative;
+            height: 180px;
+            margin-top: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 45px 45px;
+        }
+
+        .chart-line {
+            position: absolute;
+            left: 4%;
+            right: 4%;
+            bottom: 30px;
+            height: 110px;
+            background: linear-gradient(
+                135deg,
+                transparent 0 5%,
+                #6366F1 5.2% 5.8%,
+                transparent 6% 18%,
+                #8B5CF6 18.2% 18.8%,
+                transparent 19% 35%,
+                #6366F1 35.2% 35.8%,
+                transparent 36% 52%,
+                #A855F7 52.2% 52.8%,
+                transparent 53% 69%,
+                #06B6D4 69.2% 69.8%,
+                transparent 70% 84%,
+                #6366F1 84.2% 84.8%,
+                transparent 85%
+            );
+            filter: drop-shadow(0 0 8px rgba(99,102,241,.6));
+        }
+
+        .floating-card {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(18,20,29,.8);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px rgba(0,0,0,.3);
+        }
+
+        .floating-1 {
+            left: -30px;
+            top: 30%;
+        }
+
+        .floating-2 {
+            right: -30px;
+            bottom: 15%;
+        }
+
+        .floating-icon {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(99,102,241,.13);
+            color: #A5B4FC;
+        }
+
+        .floating-text strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .floating-text span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* TRUST */
+
+        .trust {
+            padding: 40px 0 90px;
+        }
+
+        .trust-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 26px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-label {
+            color: var(--muted-dark);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+        }
+
+        .trust-items {
+            display: flex;
+            align-items: center;
+            gap: 55px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .trust-brand {
+            color: #566174;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        /* SEARCH */
+
+        .search-section {
+            padding-top: 70px;
+        }
+
+        .search-box {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr auto;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.035);
+            border-radius: 22px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 25px 80px rgba(0,0,0,.35);
+        }
+
+        .search-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 55px;
+            padding: 0 16px;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            background: rgba(255,255,255,.035);
+            color: var(--muted);
+            transition: .25s ease;
+        }
+
+        .search-field:focus-within {
+            border-color: rgba(99,102,241,.4);
+            background: rgba(99,102,241,.06);
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            outline: none;
+            border: 0;
+            background: transparent;
+            color: white;
+            font-size: 13px;
+        }
+
+        .search-field input::placeholder {
+            color: #667085;
+        }
+
+        .search-field select option {
+            background: #12141D;
+        }
+
+        .search-btn {
+            min-height: 55px;
+            padding: 0 25px;
+            border-radius: 14px;
+        }
+
+        /* CATEGORIES */
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 210px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            transition: .35s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            background: rgba(255,255,255,.055);
+            box-shadow: 0 20px 55px rgba(0,0,0,.25);
+        }
+
+        .category-card::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: -50px;
+            bottom: -50px;
+            border-radius: 50%;
+            background: var(--category-glow);
+            filter: blur(40px);
+            opacity: .5;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 40px;
+            border-radius: 14px;
+            background: rgba(255,255,255,.06);
+            color: var(--category-color);
+            border: 1px solid rgba(255,255,255,.06);
+        }
+
+        .category-card h3 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .category-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* TUTORS */
+
+        .tutors-section {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(99,102,241,.08), transparent 40%);
+        }
+
+        .section-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .section-top .section-header {
+            margin-bottom: 0;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #A5B4FC;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: .25s ease;
+        }
+
+        .text-link:hover {
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .tutors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .tutor-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            transition: .35s ease;
+            transform-style: preserve-3d;
+        }
+
+        .tutor-card:hover {
+            border-color: rgba(255,255,255,.15);
+            box-shadow: 0 30px 70px rgba(0,0,0,.32);
+        }
+
+        .tutor-photo {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(129,140,248,.32), transparent 28%),
+                linear-gradient(135deg, #15182B, #0F111A);
+        }
+
+        .tutor-photo::before {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            left: 50%;
+            top: 30px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99,102,241,.35), transparent 68%);
+            filter: blur(5px);
+        }
+
+        .avatar {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            left: 50%;
+            top: 42px;
+            transform: translateX(-50%);
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,.09);
+            background: linear-gradient(145deg, #272A4B, #121522);
+            color: #A5B4FC;
+            font-family: 'Syne', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            box-shadow: 0 15px 50px rgba(0,0,0,.35);
+        }
+
+        .online {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 10px;
+            border-radius: 100px;
+            background: rgba(9,10,15,.7);
+            border: 1px solid rgba(255,255,255,.08);
+            backdrop-filter: blur(10px);
+            font-size: 10px;
+            font-weight: 800;
+            color: #86EFAC;
+        }
+
+        .online i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22C55E;
+            box-shadow: 0 0 10px #22C55E;
+        }
+
+        .tutor-info {
+            padding: 22px;
+        }
+
+        .tutor-name {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .tutor-name h3 {
+            font-size: 20px;
+        }
+
+        .verified {
+            width: 19px;
+            height: 19px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #6366F1;
+            color: white;
+            font-size: 10px;
+        }
+
+        .tutor-subject {
+            color: #A5B4FC;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .tutor-meta {
+            display: flex;
+            gap: 14px;
+            color: var(--muted);
+            font-size: 11px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tutor-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 17px;
+        }
+
+        .rating {
+            color: #FBBF24;
+            font-size: 12px;
+        }
+
+        .rating span {
+            color: var(--muted);
+            margin-left: 3px;
+        }
+
+        .price {
+            text-align: right;
+        }
+
+        .price strong {
+            display: block;
+            font-family: 'Syne', sans-serif;
+            font-size: 17px;
+        }
+
+        .price span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* STATS */
+
+        .stats {
+            padding: 35px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: rgba(255,255,255,.025);
+        }
+
+        .stat {
+            position: relative;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .stat:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 25%;
+            width: 1px;
+            height: 50%;
+            background: var(--border);
+        }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 800;
+            letter-spacing: -.05em;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* FEATURES */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 18px;
+        }
+
+        .feature-large,
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+        }
+
+        .feature-large {
+            min-height: 500px;
+            padding: 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .feature-large::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            top: -170px;
+            right: -100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99,102,241,.22), transparent 68%);
+            filter: blur(20px);
+        }
+
+        .feature-visual {
+            position: absolute;
+            top: 55px;
+            left: 50%;
+            width: 70%;
+            height: 200px;
+            transform: translateX(-50%);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(255,255,255,.035);
+            padding: 15px;
+        }
+
+        .ai-orb {
+            position: absolute;
+            width: 115px;
+            height: 115px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    circle at 35% 30%,
+                    #C4B5FD,
+                    #6366F1 35%,
+                    #A855F7 65%,
+                    transparent 70%
+                );
+            box-shadow:
+                0 0 50px rgba(99,102,241,.5),
+                0 0 100px rgba(168,85,247,.25);
+            animation: orbFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+            0%,100% {
+                transform: translate(-50%,-50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%,-55%) scale(1.06);
+            }
+        }
+
+        .feature-large h3 {
+            position: relative;
+            font-size: 28px;
+            max-width: 500px;
+            margin-bottom: 10px;
+        }
+
+        .feature-large p,
+        .feature-card p {
+            position: relative;
+            color: var(--muted);
+            font-size: 13px;
+            max-width: 500px;
+        }
+
+        .feature-stack {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .feature-card {
+            padding: 28px;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 30px;
+            border-radius: 13px;
+            color: #A5B4FC;
+            background: rgba(99,102,241,.10);
+            border: 1px solid rgba(99,102,241,.12);
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        /* =========================================================
+           НОВАЯ СЕКЦИЯ — HOW IT WORKS
+        ========================================================= */
+
+        .how-section {
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    circle at 50% 50%,
+                    rgba(99,102,241,.055),
+                    transparent 55%
+                );
+        }
+
+        .steps-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .steps-grid::before {
+            content: "";
+            position: absolute;
+            top: 48px;
+            left: 11%;
+            right: 11%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(99,102,241,.4),
+                rgba(168,85,247,.4),
+                rgba(6,182,212,.4),
+                transparent
+            );
+        }
+
+        .step-card {
+            position: relative;
+            padding: 30px 24px;
+            min-height: 280px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: rgba(18,20,29,.7);
+            backdrop-filter: blur(16px);
+            transition: .35s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(129,140,248,.25);
+            box-shadow: 0 25px 60px rgba(0,0,0,.25);
+        }
+
+        .step-number {
+            position: relative;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            margin-bottom: 48px;
+            color: white;
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366F1, #A855F7);
+            box-shadow: 0 0 25px rgba(99,102,241,.25);
+        }
+
+        .step-card:nth-child(3) .step-number,
+        .step-card:nth-child(4) .step-number {
+            background: linear-gradient(135deg, #A855F7, #06B6D4);
+        }
+
+        .step-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .step-icon {
+            position: absolute;
+            right: 22px;
+            top: 27px;
+            color: rgba(165,180,252,.22);
+            font-size: 28px;
+        }
+
+        /* =========================================================
+           НОВАЯ СЕКЦИЯ — FAQ
+        ========================================================= */
+
+        .faq-section {
+            padding-top: 80px;
+        }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: .75fr 1.25fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .faq-intro {
+            position: sticky;
+            top: 110px;
+        }
+
+        .faq-intro h2 {
+            margin-bottom: 15px;
+        }
+
+        .faq-intro p {
+            color: var(--muted);
+            font-size: 13px;
+            max-width: 360px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(255,255,255,.025);
+            overflow: hidden;
+            transition: .3s ease;
+        }
+
+        .faq-item.active {
+            border-color: rgba(99,102,241,.28);
+            background: rgba(99,102,241,.045);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 21px 22px;
+            background: transparent;
+            color: white;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .faq-plus {
+            position: relative;
+            flex: 0 0 auto;
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: rgba(255,255,255,.05);
+            color: #A5B4FC;
+            transition: .3s ease;
+        }
+
+        .faq-plus::before,
+        .faq-plus::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 1.5px;
+            background: currentColor;
+        }
+
+        .faq-plus::after {
+            transform: rotate(90deg);
+            transition: .3s ease;
+        }
+
+        .faq-item.active .faq-plus {
+            background: rgba(99,102,241,.15);
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-plus::after {
+            transform: rotate(0);
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .35s ease;
+        }
+
+        .faq-answer-inner {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .faq-answer p {
+            padding: 0 22px 22px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            grid-template-rows: 1fr;
+        }
+
+        /* TESTIMONIAL */
+
+        .testimonial-wrap {
+            position: relative;
+            padding: 60px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(168,85,247,.10), transparent 30%),
+                rgba(255,255,255,.025);
+            overflow: hidden;
+        }
+
+        .quote-mark {
+            position: absolute;
+            right: 45px;
+            top: 20px;
+            color: rgba(99,102,241,.15);
+            font-family: Georgia, serif;
+            font-size: 150px;
+            line-height: 1;
+        }
+
+        .testimonial {
+            position: relative;
+            max-width: 820px;
+        }
+
+        .testimonial p {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(23px, 3.2vw, 38px);
+            line-height: 1.25;
+            letter-spacing: -.025em;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .author-avatar {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366F1, #A855F7);
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .author-info strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .author-info span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding-bottom: 130px;
+        }
+
+        .cta {
+            position: relative;
+            overflow: hidden;
+            padding: 80px 40px;
+            text-align: center;
+            border: 1px solid rgba(129,140,248,.18);
+            border-radius: 32px;
+            background:
+                radial-gradient(circle at 30% 50%, rgba(99,102,241,.18), transparent 35%),
+                radial-gradient(circle at 70% 50%, rgba(168,85,247,.13), transparent 35%),
+                rgba(255,255,255,.025);
+        }
+
+        .cta::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: radial-gradient(circle at center, black, transparent 75%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            max-width: 800px;
+            margin: 0 auto 16px;
+        }
+
+        .cta p {
+            max-width: 580px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .cta .btn {
+            margin-top: 30px;
+            min-height: 54px;
+            padding: 0 28px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 55px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 45px;
+            padding-bottom: 50px;
+        }
+
+        .footer-brand p {
+            max-width: 300px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 17px;
+        }
+
+        .footer-title {
+            font-size: 11px;
+            color: #CBD5E1;
+            font-weight: 800;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            font-size: 12px;
+            transition: .2s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            color: var(--muted-dark);
+            font-size: 10px;
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 25px;
+            transform: translate(-50%, 100px);
+            padding: 13px 18px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            background: rgba(18,20,29,.9);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px rgba(0,0,0,.4);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            transition: .35s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 992px) {
+
+            .nav-links {
+                position: fixed;
+                top: 78px;
+                left: 20px;
+                right: 20px;
+                margin: 0;
+                padding: 20px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                background: rgba(14,16,23,.95);
+                backdrop-filter: blur(20px);
+                transform: translateY(-20px);
+                opacity: 0;
+                pointer-events: none;
+                transition: .3s ease;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links a {
+                padding: 14px;
+                border-radius: 10px;
+            }
+
+            .nav-links a:hover {
+                background: rgba(255,255,255,.04);
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-actions .btn-ghost {
+                display: none;
+            }
+
+            .dashboard-body {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-sidebar {
+                display: none;
+            }
+
+            .floating-1 {
+                left: -10px;
+            }
+
+            .floating-2 {
+                right: -10px;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .search-btn {
+                grid-column: span 2;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tutors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tutors-grid .tutor-card:last-child {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-stack {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .faq-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .faq-intro {
+                position: static;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat:nth-child(2)::after {
+                display: none;
+            }
+
+            .stat:nth-child(-n+2) {
+                border-bottom: 1px solid var(--border);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .container {
+                width: min(100% - 28px, var(--container));
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .header .btn-primary {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 135px 0 75px;
+            }
+
+            .hero h1 {
+                font-size: clamp(43px, 13vw, 65px);
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .hero-visual {
+                margin-top: 55px;
+            }
+
+            .dashboard {
+                padding: 8px;
+                border-radius: 20px;
+            }
+
+            .dashboard-main {
+                padding: 12px;
+            }
+
+            .dash-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .dash-cards .dash-card:last-child {
+                display: none;
+            }
+
+            .dash-chart {
+                height: 130px;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .trust-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .trust-items {
+                gap: 18px 25px;
+                justify-content: flex-start;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr;
+                padding: 8px;
+            }
+
+            .search-btn {
+                grid-column: auto;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .category-card {
+                min-height: 175px;
+                padding: 18px;
+            }
+
+            .category-icon {
+                margin-bottom: 28px;
+            }
+
+            .section-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .tutors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tutors-grid .tutor-card:last-child {
+                display: block;
+            }
+
+            .feature-large {
+                min-height: 430px;
+                padding: 25px;
+            }
+
+            .feature-stack {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .feature-card {
+                min-height: 230px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-card {
+                min-height: 230px;
+            }
+
+            .step-number {
+                margin-bottom: 35px;
+            }
+
+            .testimonial-wrap {
+                padding: 35px 25px;
+            }
+
+            .quote-mark {
+                right: 15px;
+                font-size: 100px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat {
+                padding: 25px 12px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px 20px;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .cta {
+                padding: 60px 20px;
+                border-radius: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+
+    <!-- HEADER -->
+
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+
+                <a href="#home" class="logo">
+                    <span class="logo-mark"></span>
+                    NEUROVA
+                </a>
+
+                <div class="nav-links" id="navLinks">
+                    <a href="#tutors">Репетиторы</a>
+                    <a href="#categories">Направления</a>
+                    <a href="#how">Как это работает</a>
+                    <a href="#features">Возможности</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+
+                <div class="nav-actions">
+
+                    <a href="#search" class="btn btn-ghost">
+                        Войти
+                    </a>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="showToast('Регистрация будет доступна совсем скоро')">
+                        Начать обучение
+                    </button>
+
+                    <button
+                        class="mobile-toggle"
+                        id="mobileToggle"
+                        aria-label="Открыть меню">
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-grid"></div>
+            <div class="hero-glow"></div>
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge hero-animate">
+                        <span class="live-dot"></span>
+                        Более 12 000 преподавателей онлайн
+                    </div>
+
+                    <h1 class="hero-animate">
+                        Учись у лучших.<br>
+                        <span class="gradient-text">Расти быстрее.</span>
+                    </h1>
+
+                    <p class="hero-description hero-animate">
+                        Интеллектуальная платформа для поиска репетиторов,
+                        персонального обучения и развития навыков будущего.
+                    </p>
+
+                    <div class="hero-actions hero-animate">
+
+                        <a href="#search" class="btn btn-primary">
+                            Найти преподавателя
+                            <span>→</span>
+                        </a>
+
+                        <a href="#categories" class="btn btn-ghost">
+                            Посмотреть направления
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual hero-animate">
+
+                    <div class="dashboard">
+
+                        <div class="dashboard-top">
+                            <span class="window-dot"></span>
+                            <span class="window-dot"></span>
+                            <span class="window-dot"></span>
+                        </div>
+
+                        <div class="dashboard-body">
+
+                            <aside class="dashboard-sidebar">
+                                <div class="side-logo"></div>
+                                <div class="side-item active"></div>
+                                <div class="side-item"></div>
+                                <div class="side-item"></div>
+                                <div class="side-item"></div>
+                                <div class="side-item"></div>
+                            </aside>
+
+                            <div class="dashboard-main">
+
+                                <div class="dash-title"></div>
+                                <div class="dash-subtitle"></div>
+
+                                <div class="dash-cards">
+
+                                    <div class="dash-card">
+                                        <div class="dash-card-line"></div>
+                                        <div class="dash-card-number"></div>
+                                    </div>
+
+                                    <div class="dash-card">
+                                        <div class="dash-card-line"></div>
+                                        <div class="dash-card-number"></div>
+                                    </div>
+
+                                    <div class="dash-card">
+                                        <div class="dash-card-line"></div>
+                                        <div class="dash-card-number"></div>
+                                    </div>
+
+                                </div>
+
+                                <div class="dash-chart">
+                                    <div class="chart-line"></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card floating-1">
+                        <div class="floating-icon">✦</div>
+                        <div class="floating-text">
+                            <strong>AI-подбор</strong>
+                            <span>Преподаватель найден</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-2">
+                        <div class="floating-icon">✓</div>
+                        <div class="floating-text">
+                            <strong>Прогресс +38%</strong>
+                            <span>за последние 30 дней</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRUST -->
+
+        <section class="trust">
+
+            <div class="container">
+
+                <div class="trust-inner">
+
+                    <span class="trust-label">
+                        Нам доверяют ученики
+                    </span>
+
+                    <div class="trust-items">
+                        <span class="trust-brand">EDUVERSE</span>
+                        <span class="trust-brand">TECHLAB</span>
+                        <span class="trust-brand">SKILLUP</span>
+                        <span class="trust-brand">NEXTGEN</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section class="section search-section" id="search">
+
+            <div class="container">
+
+                <div class="section-header reveal">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Умный поиск
+                    </div>
+
+                    <h2>
+                        Найди своего
+                        <span class="gradient-text">
+                            идеального наставника.
+                        </span>
+                    </h2>
+
+                    <p class="section-description">
+                        Выбери направление, формат и уровень подготовки.
+                        Мы поможем быстро найти преподавателя,
+                        который подходит именно тебе.
+                    </p>
+
+                </div>
+
+
+                <form class="search-box reveal" id="searchForm">
+
+                    <label class="search-field">
+
+                        <span>⌕</span>
+
+                        <input
+                            id="subjectInput"
+                            type="text"
+                            placeholder="Что хочешь изучать?">
+
+                    </label>
+
+
+                    <label class="search-field">
+
+                        <span>☰</span>
+
+                        <select id="levelSelect">
+                            <option value="">Любой уровень</option>
+                            <option>Начинающий</option>
+                            <option>Средний</option>
+                            <option>Продвинутый</option>
+                        </select>
+
+                    </label>
+
+
+                    <label class="search-field">
+
+                        <span>◷</span>
+
+                        <select id="formatSelect">
+                            <option value="">Любой формат</option>
+                            <option>Онлайн</option>
+                            <option>Очно</option>
+                        </select>
+
+                    </label>
+
+
+                    <button type="submit" class="btn btn-primary search-btn">
+                        Найти
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <section class="section" id="categories">
+
+            <div class="container">
+
+                <div class="section-header reveal">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Направления
+                    </div>
+
+                    <h2>
+                        Навыки, которые
+                        <span class="gradient-text">
+                            меняют будущее.
+                        </span>
+                    </h2>
+
+                    <p class="section-description">
+                        От школьных предметов до программирования,
+                        дизайна, английского и профессионального развития.
+                    </p>
+
+                </div>
+
+
+                <div class="categories-grid">
+
+                    <article
+                        class="category-card tilt reveal"
+                        style="--category-color:#A5B4FC;--category-glow:rgba(99,102,241,.35);">
+
+                        <div class="category-icon">⌘</div>
+
+                        <h3>Программирование</h3>
+
+                        <p>Python, JavaScript, AI, Web</p>
+
+                    </article>
+
+
+                    <article
+                        class="category-card tilt reveal"
+                        style="--category-color:#C084FC;--category-glow:rgba(168,85,247,.35);">
+
+                        <div class="category-icon">✦</div>
+
+                        <h3>Математика</h3>
+
+                        <p>Школа, ОГЭ, ЕГЭ, олимпиада</p>
+
+                    </article>
+
+
+                    <article
+                        class="category-card tilt reveal"
+                        style="--category-color:#67E8F9;--category-glow:rgba(6,182,212,.35);">
+
+                        <div class="category-icon">Aa</div>
+
+                        <h3>Английский</h3>
+
+                        <p>Разговорный, IELTS, бизнес</p>
+
+                    </article>
+
+
+                    <article
+                        class="category-card tilt reveal"
+                        style="--category-color:#F0ABFC;--category-glow:rgba(217,70,239,.3);">
+
+                        <div class="category-icon">◈</div>
+
+                        <h3>Дизайн</h3>
+
+                        <p>UI/UX, Figma, графика, motion</p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TUTORS -->
+
+        <section class="section tutors-section" id="tutors">
+
+            <div class="container">
+
+                <div class="section-top reveal">
+
+                    <div class="section-header">
+
+                        <div class="eyebrow">
+                            <span class="eyebrow-dot"></span>
+                            Топ-преподаватели
+                        </div>
+
+                        <h2>
+                            Люди, которые
+                            <span class="gradient-text">
+                                умеют объяснять.
+                            </span>
+                        </h2>
+
+                        <p class="section-description">
+                            Проверенные специалисты с высоким рейтингом,
+                            опытом и собственной методикой обучения.
+                        </p>
+
+                    </div>
+
+                    <a href="#search" class="text-link">
+                        Смотреть всех →
+                    </a>
+
+                </div>
+
+
+                <div class="tutors-grid">
+
+                    <article class="tutor-card tilt reveal">
+
+                        <div class="tutor-photo">
+                            <div class="avatar">АК</div>
+
+                            <div class="online">
+                                <i></i>
+                                Онлайн
+                            </div>
+                        </div>
+
+                        <div class="tutor-info">
+
+                            <div class="tutor-name">
+                                <h3>Анна Ким</h3>
+                                <span class="verified">✓</span>
+                            </div>
+
+                            <div class="tutor-subject">
+                                Python & Machine Learning
+                            </div>
+
+                            <div class="tutor-meta">
+                                <span>8 лет опыта</span>
+                                <span>1 240 уроков</span>
+                            </div>
+
+                            <div class="tutor-bottom">
+
+                                <div class="rating">
+                                    ★ 4.98 <span>(184)</span>
+                                </div>
+
+                                <div class="price">
+                                    <strong>1 900 ₽</strong>
+                                    <span>за занятие</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="tutor-card tilt reveal">
+
+                        <div class="tutor-photo">
+                            <div class="avatar">МВ</div>
+
+                            <div class="online">
+                                <i></i>
+                                Онлайн
+                            </div>
+                        </div>
+
+                        <div class="tutor-info">
+
+                            <div class="tutor-name">
+                                <h3>Максим Воронов</h3>
+                                <span class="verified">✓</span>
+                            </div>
+
+                            <div class="tutor-subject">
+                                Математика • ЕГЭ 90+
+                            </div>
+
+                            <div class="tutor-meta">
+                                <span>11 лет опыта</span>
+                                <span>2 860 уроков</span>
+                            </div>
+
+                            <div class="tutor-bottom">
+
+                                <div class="rating">
+                                    ★ 5.0 <span>(231)</span>
+                                </div>
+
+                                <div class="price">
+                                    <strong>2 200 ₽</strong>
+                                    <span>за занятие</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="tutor-card tilt reveal">
+
+                        <div class="tutor-photo">
+                            <div class="avatar">ЕС</div>
+
+                            <div class="online">
+                                <i></i>
+                                Онлайн
+                            </div>
+                        </div>
+
+                        <div class="tutor-info">
+
+                            <div class="tutor-name">
+                                <h3>Елена Смирнова</h3>
+                                <span class="verified">✓</span>
+                            </div>
+
+                            <div class="tutor-subject">
+                                Английский • IELTS 8.5
+                            </div>
+
+                            <div class="tutor-meta">
+                                <span>9 лет опыта</span>
+                                <span>1 980 уроков</span>
+                            </div>
+
+                            <div class="tutor-bottom">
+
+                                <div class="rating">
+                                    ★ 4.99 <span>(317)</span>
+                                </div>
+
+                                <div class="price">
+                                    <strong>2 000 ₽</strong>
+                                    <span>за занятие</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="container">
+
+                <div class="stats-grid reveal">
+
+                    <div class="stat">
+                        <div class="stat-number gradient-text" data-count="12000">0</div>
+                        <div class="stat-label">преподавателей</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-number gradient-text" data-count="98000">0</div>
+                        <div class="stat-label">проведённых занятий</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-number gradient-text" data-count="97">0</div>
+                        <div class="stat-label">% учеников довольны</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-number gradient-text" data-count="42">0</div>
+                        <div class="stat-label">направления обучения</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="section" id="features">
+
+            <div class="container">
+
+                <div class="section-header reveal">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Почему NEUROVA
+                    </div>
+
+                    <h2>
+                        Не просто занятия.
+                        <span class="gradient-text">
+                            Целая экосистема.
+                        </span>
+                    </h2>
+
+                    <p class="section-description">
+                        Мы соединяем преподавателя, технологии и аналитику,
+                        чтобы каждое занятие приносило реальный результат.
+                    </p>
+
+                </div>
+
+
+                <div class="features-grid">
+
+                    <article class="feature-large reveal">
+
+                        <div class="feature-visual">
+                            <div class="ai-orb"></div>
+                        </div>
+
+                        <h3>
+                            AI помогает построить персональную
+                            траекторию обучения
+                        </h3>
+
+                        <p>
+                            Анализируем цели, уровень знаний и прогресс,
+                            чтобы рекомендовать подходящий темп,
+                            материалы и следующие шаги.
+                        </p>
+
+                    </article>
+
+
+                    <div class="feature-stack">
+
+                        <article class="feature-card reveal">
+
+                            <div class="feature-icon">◉</div>
+
+                            <h3>Умный подбор</h3>
+
+                            <p>
+                                Алгоритм учитывает цели, бюджет,
+                                график, уровень и стиль преподавания.
+                            </p>
+
+                        </article>
+
+
+                        <article class="feature-card reveal">
+
+                            <div class="feature-icon">↗</div>
+
+                            <h3>Видимый прогресс</h3>
+
+                            <p>
+                                Следи за результатами, оценивай навыки
+                                и понимай, что изучать дальше.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             НОВАЯ СЕКЦИЯ 1 — КАК ЭТО РАБОТАЕТ
+        ====================================================== -->
+
+        <section class="section how-section" id="how">
+
+            <div class="container">
+
+                <div class="section-header reveal">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Как это работает
+                    </div>
+
+                    <h2>
+                        От цели до результата
+                        <span class="gradient-text">
+                            в четыре шага.
+                        </span>
+                    </h2>
+
+                    <p class="section-description">
+                        Никаких сложных анкет и бесконечного поиска.
+                        Платформа помогает пройти весь путь обучения
+                        максимально просто.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <article class="step-card tilt reveal">
+
+                        <div class="step-icon">⌕</div>
+
+                        <div class="step-number">01</div>
+
+                        <h3>Определи цель</h3>
+
+                        <p>
+                            Расскажи, чему хочешь научиться,
+                            какой у тебя уровень и какого результата
+                            хочешь достичь.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card tilt reveal">
+
+                        <div class="step-icon">✦</div>
+
+                        <div class="step-number">02</div>
+
+                        <h3>Получи подборку</h3>
+
+                        <p>
+                            NEUROVA анализирует параметры и показывает
+                            преподавателей, которые максимально подходят
+                            под твою задачу.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card tilt reveal">
+
+                        <div class="step-icon">◉</div>
+
+                        <div class="step-number">03</div>
+
+                        <h3>Начни обучение</h3>
+
+                        <p>
+                            Выбери удобное время, познакомься с наставником
+                            и начни заниматься в комфортном темпе.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card tilt reveal">
+
+                        <div class="step-icon">↗</div>
+
+                        <div class="step-number">04</div>
+
+                        <h3>Отслеживай рост</h3>
+
+                        <p>
+                            Система фиксирует прогресс, помогает находить
+                            слабые места и предлагает следующие шаги.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             НОВАЯ СЕКЦИЯ 2 — FAQ
+        ====================================================== -->
+
+        <section class="section faq-section" id="faq">
+
+            <div class="container">
+
+                <div class="faq-layout">
+
+                    <div class="faq-intro reveal">
+
+                        <div class="eyebrow">
+                            <span class="eyebrow-dot"></span>
+                            FAQ
+                        </div>
+
+                        <h2>
+                            Остались
+                            <span class="gradient-text">
+                                вопросы?
+                            </span>
+                        </h2>
+
+                        <p>
+                            Собрали ответы на самые популярные вопросы
+                            о поиске преподавателей и процессе обучения.
+                        </p>
+
+                        <a
+                            href="#search"
+                            class="btn btn-primary"
+                            style="margin-top:25px;">
+                            Найти преподавателя →
+                        </a>
+
+                    </div>
+
+
+                    <div class="faq-list">
+
+                        <div class="faq-item reveal active">
+
+                            <button class="faq-question">
+
+                                <span>
+                                    Как NEUROVA подбирает преподавателя?
+                                </span>
+
+                                <span class="faq-plus"></span>
+
+                            </button>
+
+                            <div class="faq-answer">
+
+                                <div class="faq-answer-inner">
+
+                                    <p>
+                                        Платформа учитывает направление,
+                                        уровень ученика, цели, формат занятий,
+                                        доступное время и другие параметры.
+                                        После этого формируется персональная
+                                        подборка подходящих специалистов.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="faq-item reveal">
+
+                            <button class="faq-question">
+
+                                <span>
+                                    Можно ли заниматься полностью онлайн?
+                                </span>
+
+                                <span class="faq-plus"></span>
+
+                            </button>
+
+                            <div class="faq-answer">
+
+                                <div class="faq-answer-inner">
+
+                                    <p>
+                                        Да. Онлайн-формат позволяет заниматься
+                                        из любого места, выбирать удобное время
+                                        и сохранять все материалы курса
+                                        в одном пространстве.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="faq-item reveal">
+
+                            <button class="faq-question">
+
+                                <span>
+                                    Что делать, если преподаватель мне не подошёл?
+                                </span>
+
+                                <span class="faq-plus"></span>
+
+                            </button>
+
+                            <div class="faq-answer">
+
+                                <div class="faq-answer-inner">
+
+                                    <p>
+                                        Можно продолжить поиск и выбрать другого
+                                        специалиста. Цель платформы — найти
+                                        сочетание преподавателя и ученика,
+                                        которое действительно работает.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="faq-item reveal">
+
+                            <button class="faq-question">
+
+                                <span>
+                                    Подойдёт ли платформа новичкам?
+                                </span>
+
+                                <span class="faq-plus"></span>
+
+                            </button>
+
+                            <div class="faq-answer">
+
+                                <div class="faq-answer-inner">
+
+                                    <p>
+                                        Конечно. Можно начать буквально
+                                        с нулевого уровня. При подборе можно
+                                        указать, что ты только начинаешь изучать
+                                        выбранную область.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="faq-item reveal">
+
+                            <button class="faq-question">
+
+                                <span>
+                                    Есть ли преподаватели для подготовки к экзаменам?
+                                </span>
+
+                                <span class="faq-plus"></span>
+
+                            </button>
+
+                            <div class="faq-answer">
+
+                                <div class="faq-answer-inner">
+
+                                    <p>
+                                        Да. Среди направлений есть подготовка
+                                        к школьным экзаменам, вступительным
+                                        испытаниям, международным тестам
+                                        и профессиональной сертификации.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TESTIMONIAL -->
+
+        <section class="section" id="reviews">
+
+            <div class="container">
+
+                <div class="testimonial-wrap reveal">
+
+                    <div class="quote-mark">“</div>
+
+                    <div class="testimonial">
+
+                        <p>
+                            «За три месяца я перешёл от базового Python
+                            к своему первому ML-проекту. Главное —
+                            наконец появилось ощущение, что я понимаю,
+                            куда двигаюсь дальше».
+                        </p>
+
+                        <div class="testimonial-author">
+
+                            <div class="author-avatar">
+                                ДС
+                            </div>
+
+                            <div class="author-info">
+                                <strong>Дмитрий Соколов</strong>
+                                <span>Студент • Python & AI</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+
+        <section class="section cta-section">
+
+            <div class="container">
+
+                <div class="cta reveal">
+
+                    <div class="cta-content">
+
+                        <div class="eyebrow">
+                            <span class="eyebrow-dot"></span>
+                            Твоя следующая версия
+                        </div>
+
+                        <h2>
+                            Готов начать
+                            <span class="gradient-text">
+                                учиться иначе?
+                            </span>
+                        </h2>
+
+                        <p>
+                            Найди преподавателя, который поможет превратить
+                            цель в понятный план и реальный результат.
+                        </p>
+
+                        <a href="#search" class="btn btn-primary">
+                            Найти наставника →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <a href="#home" class="logo">
+                        <span class="logo-mark"></span>
+                        NEUROVA
+                    </a>
+
+                    <p>
+                        Премиальная EdTech-платформа для тех,
+                        кто хочет учиться быстрее, глубже и осознаннее.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <div class="footer-title">
+                        Платформа
+                    </div>
+
+                    <div class="footer-links">
+                        <a href="#tutors">Репетиторы</a>
+                        <a href="#categories">Направления</a>
+                        <a href="#features">Возможности</a>
+                        <a href="#reviews">Отзывы</a>
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="footer-title">
+                        Навигация
+                    </div>
+
+                    <div class="footer-links">
+                        <a href="#how">Как это работает</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="#search">Поиск</a>
+                        <a href="#home">Главная</a>
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="footer-title">
+                        Компания
+                    </div>
+
+                    <div class="footer-links">
+                        <a href="#">О нас</a>
+                        <a href="#">Карьера</a>
+                        <a href="#">Блог</a>
+                        <a href="#">Контакты</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 NEUROVA. Все права защищены.
+                </span>
+
+                <span>
+                    Сделано для тех, кто хочет больше.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <div class="toast" id="toast"></div>
+
+
+    <!-- GSAP -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* ==========================================
+               GSAP + SCROLLTRIGGER
+            ========================================== */
+
+            if (typeof gsap !== 'undefined') {
+
+                gsap.registerPlugin(ScrollTrigger);
+
+                gsap.from('.hero-animate', {
+                    opacity: 0,
+                    y: 35,
+                    duration: 1,
+                    stagger: .12,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.hero-visual', {
+                    opacity: 0,
+                    y: 60,
+                    scale: .96,
+                    duration: 1.2,
+                    delay: .35,
+                    ease: 'power3.out'
+                });
+
+                gsap.to('.hero-glow', {
+                    scale: 1.25,
+                    opacity: .65,
+                    duration: 4,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut'
+                });
+
+                gsap.utils.toArray('.reveal').forEach(element => {
+
+                    gsap.from(element, {
+                        opacity: 0,
+                        y: 45,
+                        duration: .8,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top 88%',
+                            once: true
+                        }
+                    });
+
+                });
+
+                gsap.utils.toArray('.step-card').forEach((card, index) => {
+
+                    gsap.from(card, {
+                        opacity: 0,
+                        y: 40,
+                        duration: .7,
+                        delay: index * .1,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: '.steps-grid',
+                            start: 'top 82%',
+                            once: true
+                        }
+                    });
+
+                });
+
+                gsap.to('.hero-grid', {
+                    yPercent: 15,
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: 1
+                    }
+                });
+
+                gsap.to('.dashboard', {
+                    rotateX: 0,
+                    y: 25,
+                    scrollTrigger: {
+                        trigger: '.hero-visual',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 1
+                    }
+                });
+
+            }
+
+
+            /* ==========================================
+               HEADER
+            ========================================== */
+
+            const header = document.getElementById('header');
+
+            function updateHeader() {
+
+                if (window.scrollY > 30) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+            }
+
+            window.addEventListener(
+                'scroll',
+                updateHeader,
+                { passive: true }
+            );
+
+            updateHeader();
+
+
+            /* ==========================================
+               MOBILE MENU
+            ========================================== */
+
+            const mobileToggle =
+                document.getElementById('mobileToggle');
+
+            const navLinks =
+                document.getElementById('navLinks');
+
+            mobileToggle.addEventListener('click', () => {
+
+                navLinks.classList.toggle('open');
+                document.body.classList.toggle('menu-open');
+
+                const spans =
+                    mobileToggle.querySelectorAll('span');
+
+                if (navLinks.classList.contains('open')) {
+
+                    spans[0].style.transform =
+                        'translateY(3.5px) rotate(45deg)';
+
+                    spans[1].style.transform =
+                        'translateY(-3.5px) rotate(-45deg)';
+
+                } else {
+
+                    spans[0].style.transform = '';
+                    spans[1].style.transform = '';
+
+                }
+
+            });
+
+
+            navLinks.querySelectorAll('a').forEach(link => {
+
+                link.addEventListener('click', () => {
+
+                    navLinks.classList.remove('open');
+                    document.body.classList.remove('menu-open');
+
+                    mobileToggle
+                        .querySelectorAll('span')
+                        .forEach(span => {
+                            span.style.transform = '';
+                        });
+
+                });
+
+            });
+
+
+            /* ==========================================
+               3D TILT
+            ========================================== */
+
+            const tiltElements =
+                document.querySelectorAll('.tilt');
+
+            tiltElements.forEach(element => {
+
+                element.addEventListener('mousemove', event => {
+
+                    if (window.innerWidth < 768) return;
+
+                    const rect =
+                        element.getBoundingClientRect();
+
+                    const x =
+                        event.clientX - rect.left;
+
+                    const y =
+                        event.clientY - rect.top;
+
+                    const centerX =
+                        rect.width / 2;
+
+                    const centerY =
+                        rect.height / 2;
+
+                    const rotateX =
+                        ((y - centerY) / centerY) * -3;
+
+                    const rotateY =
+                        ((x - centerX) / centerX) * 3;
+
+                    element.style.transform =
+                        `perspective(900px)
+                         rotateX(${rotateX}deg)
+                         rotateY(${rotateY}deg)
+                         translateY(-4px)`;
+
+                });
+
+                element.addEventListener('mouseleave', () => {
+
+                    element.style.transform =
+                        'perspective(900px) rotateX(0) rotateY(0) translateY(0)';
+
+                });
+
+            });
+
+
+            /* ==========================================
+               COUNTERS
+            ========================================== */
+
+            const counters =
+                document.querySelectorAll('[data-count]');
+
+            const counterObserver =
+                new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        if (!entry.isIntersecting) return;
+
+                        const element = entry.target;
+                        const target =
+                            Number(element.dataset.count);
+
+                        const duration = 1600;
+                        const startTime =
+                            performance.now();
+
+                        function updateCounter(currentTime) {
+
+                            const progress =
+                                Math.min(
+                                    (currentTime - startTime) / duration,
+                                    1
+                                );
+
+                            const eased =
+                                1 - Math.pow(1 - progress, 3);
+
+                            const value =
+                                Math.floor(target * eased);
+
+                            element.textContent =
+                                value.toLocaleString('ru-RU') +
+                                (
+                                    target === 97
+                                        ? '%'
+                                        : target === 42
+                                            ? ''
+                                            : '+'
+                                );
+
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            }
+
+                        }
+
+                        requestAnimationFrame(updateCounter);
+
+                        counterObserver.unobserve(element);
+
+                    });
+
+                }, {
+                    threshold: .6
+                });
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+
+
+            /* ==========================================
+               SEARCH
+            ========================================== */
+
+            const searchForm =
+                document.getElementById('searchForm');
+
+            searchForm.addEventListener('submit', event => {
+
+                event.preventDefault();
+
+                const subject =
+                    document
+                        .getElementById('subjectInput')
+                        .value
+                        .trim();
+
+                const level =
+                    document.getElementById('levelSelect').value;
+
+                const format =
+                    document.getElementById('formatSelect').value;
+
+                if (!subject && !level && !format) {
+
+                    showToast(
+                        'Выбери хотя бы один параметр поиска'
+                    );
+
+                    return;
+                }
+
+                let message = 'Поиск запущен';
+
+                if (subject) {
+                    message += `: ${subject}`;
+                }
+
+                if (level) {
+                    message += ` • ${level}`;
+                }
+
+                if (format) {
+                    message += ` • ${format}`;
+                }
+
+                showToast(message);
+
+            });
+
+
+            /* ==========================================
+               FAQ
+            ========================================== */
+
+            const faqItems =
+                document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+
+                const question =
+                    item.querySelector('.faq-question');
+
+                question.addEventListener('click', () => {
+
+                    const isActive =
+                        item.classList.contains('active');
+
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+
+                });
+
+            });
+
+
+            /* ==========================================
+               TOAST
+            ========================================== */
+
+            window.showToast = function(message) {
+
+                const toast =
+                    document.getElementById('toast');
+
+                toast.textContent = message;
+
+                toast.classList.add('show');
+
+                clearTimeout(window.toastTimer);
+
+                window.toastTimer =
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, 3000);
+
+            };
+
+
+            /* ==========================================
+               SMOOTH ANCHORS
+            ========================================== */
+
+            document
+                .querySelectorAll('a[href^="#"]')
+                .forEach(link => {
+
+                    link.addEventListener('click', event => {
+
+                        const targetId =
+                            link.getAttribute('href');
+
+                        if (targetId === '#') return;
+
+                        const target =
+                            document.querySelector(targetId);
+
+                        if (!target) return;
+
+                        event.preventDefault();
+
+                        const headerHeight =
+                            header.offsetHeight;
+
+                        const position =
+                            target.getBoundingClientRect().top +
+                            window.scrollY -
+                            headerHeight -
+                            15;
+
+                        window.scrollTo({
+                            top: position,
+                            behavior: 'smooth'
+                        });
+
+                    });
+
+                });
+
+        });
+    </script>
+
+</body>
+</html>
